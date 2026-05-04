@@ -1,0 +1,13 @@
+# Python
+__pycache__/
+*.py[oc]
+.venv/
+venv/
+
+# Secrets (see .env.example)
+.env
+
+# Pipeline outputs
+tmp/
+event.json
+jumia_products_*.csv
