@@ -19,12 +19,17 @@ with DAG(
 
     scrape_jumia = BashOperator(
         task_id="scrape_jumia",
-        bash_command="python /opt/airflow/scripts/main.py"
+        bash_command="python /opt/airflow/scripts/Scraping-Bronze.py"
     )
 
     transform_medallion = BashOperator(
         task_id="transform_medallion",
-        bash_command="python /opt/airflow/scripts/medallion.py"
+        bash_command="python /opt/airflow/scripts/medallion-Silver-Gold.py"
     )
 
-    scrape_jumia >> transform_medallion
+    load_datawarehouse = BashOperator(
+        task_id="load_datawarehouse",
+        bash_command="python /opt/airflow/scripts/load_to_warehouse.py"
+    )
+
+    scrape_jumia >> transform_medallion >> load_datawarehouse
