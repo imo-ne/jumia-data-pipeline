@@ -1,21 +1,54 @@
 services:
+  postgres:
+    image: postgres:16
+    container_name: postgres_jumia_dw
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: jumia_dw
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_dw_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jumia -d jumia_dw"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   airflow:
     image: apache/airflow:2.9.1
     container_name: airflow_jumia
+    depends_on:
+      postgres:
+        condition: service_healthy
     ports:
       - "8080:8080"
     environment:
       AIRFLOW__CORE__EXECUTOR: SequentialExecutor
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/airflow.db
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      DW_HOST: postgres
+      DW_PORT: 5432
+      DW_DATABASE: jumia_dw
+      DW_USER: ${DW_USER}
+      DW_PASSWORD: ${DW_PASSWORD}
+      DW_SQL_FILE: /opt/airflow/sql/create_datawarehouse.sql
+      MINIO_ENDPOINT: host.docker.internal:9000
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY}
     volumes:
       - ./dags:/opt/airflow/dags
       - ./scripts:/opt/airflow/scripts
+      - ./sql:/opt/airflow/sql
     command: >
       bash -c "
       airflow db init &&
       airflow users create --username admin --password admin --firstname admin --lastname admin --role Admin --email admin@example.com || true &&
-      pip install minio requests beautifulsoup4 pandas &&
+      pip install minio requests beautifulsoup4 pandas psycopg2-binary &&
       airflow scheduler &
       airflow webserver
       "
+
+volumes:
+  postgres_dw_data:
