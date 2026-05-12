@@ -7,7 +7,7 @@ import psycopg2
 from psycopg2.extras import execute_values
 
 
-MINIO_ENDPOINT = os.getenv("MINIO_ENDPOINT", "host.docker.internal:9000")
+MINIO_ENDPOINT = os.getenv("MINIO_ENDPOINT", "localhost:9000")
 MINIO_ACCESS_KEY = os.getenv("MINIO_ACCESS_KEY", "minioadmin")
 MINIO_SECRET_KEY = os.getenv("MINIO_SECRET_KEY", "minioadmin")
 MINIO_SECURE = os.getenv("MINIO_SECURE", "false").lower() == "true"
@@ -15,14 +15,14 @@ GOLD_BUCKET = os.getenv("GOLD_BUCKET", "gold")
 GOLD_PREFIX = os.getenv("GOLD_PREFIX", "change-me")
 
 DW_CONFIG = {
-    "host": os.getenv("DW_HOST", "postgres"),
+    "host": os.getenv("DW_HOST", "localhost"),
     "port": int(os.getenv("DW_PORT", "5432")),
     "dbname": os.getenv("DW_DATABASE", "jumia_dw"),
     "user": os.getenv("DW_USER", "change-me"),
     "password": os.getenv("DW_PASSWORD", "change-me"),
 }
 
-SQL_FILE = Path(os.getenv("DW_SQL_FILE", "/opt/airflow/sql/create_datawarehouse.sql"))
+SQL_FILE = Path(os.getenv("DW_SQL_FILE", "sql/create_datawarehouse.sql"))
 LOCAL_DIR = Path("tmp/warehouse")
 
 GOLD_FILES = {
