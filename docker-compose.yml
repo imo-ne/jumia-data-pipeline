@@ -1,4 +1,17 @@
 services:
+
+  minio:
+    image: minio/minio
+    container_name: minio-tp1
+    ports:
+      - "9000-9001:9000-9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD}
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio_data:/data
+
   postgres:
     image: postgres:16
     container_name: postgres_jumia_dw
@@ -34,7 +47,7 @@ services:
       DW_USER: ${DW_USER}
       DW_PASSWORD: ${DW_PASSWORD}
       DW_SQL_FILE: /opt/airflow/sql/create_datawarehouse.sql
-      MINIO_ENDPOINT: host.docker.internal:9000
+      MINIO_ENDPOINT: minio-tp1:9000
       MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY}
       MINIO_SECRET_KEY: ${MINIO_SECRET_KEY}
     volumes:
@@ -52,3 +65,4 @@ services:
 
 volumes:
   postgres_dw_data:
+  minio_data:
