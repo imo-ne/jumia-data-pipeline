@@ -5,18 +5,19 @@ import json
 import re
 import time
 import unicodedata
-
 from bs4 import BeautifulSoup
 from minio import Minio
 import pandas as pd
 import requests
 
 
+import os
+
 client = Minio(
-    "host.docker.internal:9000",
-    access_key="minioadmin",
-    secret_key="minioadmin",
-    secure=False,
+    os.getenv("MINIO_ENDPOINT", "localhost:9000"),
+    access_key=os.getenv("MINIO_ACCESS_KEY", "minioadmin"),
+    secret_key=os.getenv("MINIO_SECRET_KEY", "minioadmin"),
+    secure=os.getenv("MINIO_SECURE", "false").lower() == "true",
 )
 
 base_url = "https://www.jumia.ma/catalog/?q=laptop&page={}"
