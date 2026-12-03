@@ -103,16 +103,7 @@ docker compose up -d
 
 In Airflow, turn on and trigger the **`jumia_data_pipeline`** DAG. Once it succeeds, open `PowerBI.pbix` and refresh it against your local PostgreSQL.
 
-## Future improvements
 
-- **Deep scraping** of product pages to fill in missing brands
-- **dbt** for SQL-based Gold transformations and data lineage docs
-- **Price prediction** using the price history accumulated in the warehouse
-- **Cloud deployment** (AWS S3, RDS, managed Airflow)
-
-## Project history
-
-The commit history follows how the project evolved: a first scraper and Medallion script (May 4–5, 2026), then the star schema, warehouse loader and full Docker stack (May 6–7), then the final version with the Power BI dashboard (May 13). The [`tp1-medallion`](../../tree/tp1-medallion) branch contains the first lab of the course, where the Medallion pipeline started.
 
 ## Team
 
